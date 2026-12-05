@@ -1,0 +1,19 @@
+{
+  "autotunnel.start": "Auto Tunnel Digger: cavando %sx%s hacia %s",
+  "autotunnel.shape-set": "Auto Tunnel Digger: forma %sx%s",
+  "autotunnel.stop.manual": "Auto Tunnel Digger: detenido",
+  "autotunnel.stop.no-world": "Auto Tunnel Digger: detenido (no hay mundo cargado)",
+  "autotunnel.stop.lava": "Auto Tunnel Digger: detenido, ¡lava adelante!",
+  "autotunnel.stop.lava-floor": "Auto Tunnel Digger: detenido, ¡lava en el piso de adelante!",
+  "autotunnel.stop.no-floor": "Auto Tunnel Digger: detenido, no hay piso adelante (riesgo de caída)",
+  "autotunnel.stop.stuck": "Auto Tunnel Digger: detenido, trabado en el mismo bloque demasiado tiempo (herramienta incorrecta o bloque irrompible)",
+  "autotunnel.status.idle": "No está cavando. Forma: %sx%s",
+  "autotunnel.status.running": "Cavando %sx%s",
+  "key.auto_tunnel_digger.toggle": "Activar o detener Auto Tunnel Digger",
+  "key.auto_tunnel_digger.config": "Abrir ajustes de Auto Tunnel Digger",
+  "key.category.auto_tunnel_digger.auto_tunnel_digger": "Auto Tunnel Digger",
+  "autotunnel.config.title": "Auto Tunnel Digger",
+  "autotunnel.config.shape": "Forma por defecto",
+  "autotunnel.config.look-speed": "Velocidad de giro (grados por tick)",
+  "autotunnel.config.stuck-timeout": "Tiempo para darlo por trabado (segundos)"
+}

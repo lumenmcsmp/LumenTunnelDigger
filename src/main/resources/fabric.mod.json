@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "auto_tunnel_digger",
+	"version": "${version}",
+	"name": "Auto Tunnel Digger",
+	"description": "Automatically mines a configurable tunnel cross-section (1x2 up to 5x5) straight ahead, using normal survival mining and movement input. Stops at lava, missing floor or an unbreakable block. Client-side only.\n\nReport issues to: https://github.com/LeivurGargiulo/AutoTunnelDigger/issues",
+	"authors": [
+		"LeivurGargiulo"
+	],
+	"contact": {
+		"homepage": "https://github.com/LeivurGargiulo/AutoTunnelDigger",
+		"sources": "https://github.com/LeivurGargiulo/AutoTunnelDigger",
+		"issues": "https://github.com/LeivurGargiulo/AutoTunnelDigger/issues"
+	},
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.leivur.autotunnel.AutoTunnelMod"
+		],
+		"modmenu": [
+			"dev.leivur.autotunnel.ModMenuIntegration"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"leivurui": ">=0.2.2"
+	},
+	"icon": "assets/auto_tunnel_digger/icon.png",
+	"suggests": {
+		"modmenu": "*"
+	}
+}
