@@ -3,14 +3,14 @@
 	"id": "auto_tunnel_digger",
 	"version": "${version}",
 	"name": "Auto Tunnel Digger",
-	"description": "Automatically mines a configurable tunnel cross-section (1x2 up to 5x5) straight ahead, using normal survival mining and movement input. Stops at lava, missing floor or an unbreakable block. Client-side only.\n\nReport issues to: https://github.com/LeivurGargiulo/AutoTunnelDigger/issues",
+	"description": "Automatically mines a configurable tunnel cross-section (1x2 up to 5x5) straight ahead, using normal survival mining and movement input. Stops at lava, missing floor or an unbreakable block. Client-side only.\n\nReport issues to: https://github.com/lumenmcsmp/AutoTunnelDigger/issues",
 	"authors": [
-		"LeivurGargiulo"
+		"LumenMC"
 	],
 	"contact": {
-		"homepage": "https://github.com/LeivurGargiulo/AutoTunnelDigger",
-		"sources": "https://github.com/LeivurGargiulo/AutoTunnelDigger",
-		"issues": "https://github.com/LeivurGargiulo/AutoTunnelDigger/issues"
+		"homepage": "https://github.com/lumenmcsmp/AutoTunnelDigger",
+		"sources": "https://github.com/lumenmcsmp/AutoTunnelDigger",
+		"issues": "https://github.com/lumenmcsmp/AutoTunnelDigger/issues"
 	},
 	"license": "MIT",
 	"environment": "client",
