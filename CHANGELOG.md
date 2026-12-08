@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1
+- Keybinds are now unbound by default; assign them in Controls
+
 ## 0.3.0
 - Renamed from Auto Tunnel Digger to Lumen Tunnel Digger. Mod id `auto_tunnel_digger` -> `lumentunneldigger`, package `dev.lumenmc.tunneldigger`, jar `lumentunneldigger-<ver>+26.3.jar`. Breaking: old installs must remove the old jar.
 - Config `config/auto_tunnel_digger.json` is copied once to `config/lumentunneldigger.json` on first start (old file kept, unit tested).

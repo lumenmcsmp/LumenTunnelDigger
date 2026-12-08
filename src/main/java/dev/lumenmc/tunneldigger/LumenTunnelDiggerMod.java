@@ -17,9 +17,9 @@ public class LumenTunnelDiggerMod implements ClientModInitializer {
 
 	private final KeyMapping.Category category = KeyMapping.Category.register(Identifier.parse("lumentunneldigger:lumentunneldigger"));
 	private final KeyMapping toggleKey = new KeyMapping("key.lumentunneldigger.toggle", InputConstants.Type.KEYBOARD,
-			InputConstants.KEY_PERIOD, category);
+			InputConstants.UNKNOWN.getValue(), category);
 	private final KeyMapping configKey = new KeyMapping("key.lumentunneldigger.config", InputConstants.Type.KEYBOARD,
-			InputConstants.KEY_COMMA, category);
+			InputConstants.UNKNOWN.getValue(), category);
 
 	@Override
 	public void onInitializeClient() {
