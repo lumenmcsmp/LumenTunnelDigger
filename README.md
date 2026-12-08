@@ -2,7 +2,7 @@
 
 ![Lumen Tunnel Digger](docs/thumbnail.png)
 
-**Report issues to:** https://github.com/lumenmcsmp/AutoTunnelDigger/issues
+**Report issues to:** https://github.com/lumenmcsmp/LumenTunnelDigger/issues
 
 A client-side Minecraft 26.3 mod (Fabric, Java 25) that digs a tunnel straight ahead for you. It uses normal survival mining and walking: it turns the camera, holds attack on the next block of the cross-section, then walks forward when the way is clear. Tool speed, reach and swing are all vanilla.
 
@@ -22,7 +22,7 @@ A client-side Minecraft 26.3 mod (Fabric, Java 25) that digs a tunnel straight a
 
 It does not pick up the pickaxe for you, repair it, place torches or avoid mobs. Watch your durability.
 
-**Requires [LumenUI](https://github.com/lumenmcsmp/LeivurUI)** (shared GUI library) next to this mod in `mods/`. To build from source, put `lumenui-<version>+26.3.jar` (built from the LumenUI repo) in `libs/`.
+**Requires [LumenUI](https://github.com/lumenmcsmp/LumenUI)** (shared GUI library) next to this mod in `mods/`. To build from source, put `lumenui-<version>+26.3.jar` (built from the LumenUI repo) in `libs/`.
 
 ## Build
 
