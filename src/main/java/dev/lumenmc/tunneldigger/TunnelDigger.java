@@ -8,8 +8,8 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 
 /** Drives the real attack and forward keys each tick, so vanilla handles tool speed, reach and swing. */
@@ -20,6 +20,8 @@ public final class TunnelDigger {
 	private TunnelShape shape = LumenTunnelDiggerConfig.get().defaultShape;
 	private Direction forward = Direction.NORTH;
 	private BlockPos currentTarget;
+	private LocalPlayer startPlayer;
+	private Level startLevel;
 	private int stuckTicks;
 
 	public boolean isEnabled() {
@@ -39,6 +41,8 @@ public final class TunnelDigger {
 		if (player == null) {
 			return false;
 		}
+		startPlayer = player;
+		startLevel = Minecraft.getInstance().level;
 		forward = Direction.fromYRot(player.getYRot());
 		currentTarget = null;
 		stuckTicks = 0;
@@ -54,6 +58,8 @@ public final class TunnelDigger {
 		}
 		enabled = false;
 		currentTarget = null;
+		startPlayer = null;
+		startLevel = null;
 		releaseKeys();
 	}
 
@@ -69,8 +75,11 @@ public final class TunnelDigger {
 		}
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
-		if (player == null || mc.level == null) {
-			stop(HudUtils.textTranslatable(ChatFormatting.RED, "lumentunneldigger.stop.no-world"));
+		boolean noWorld = player == null || mc.level == null;
+		String reason = SafetyStop.reason(noWorld, !noWorld && !player.isAlive(),
+				!noWorld && (player != startPlayer || mc.level != startLevel), mc.gui.screen() != null);
+		if (reason != null) {
+			stop(HudUtils.textTranslatable(ChatFormatting.RED, reason));
 			return;
 		}
 		Options options = mc.options;
@@ -79,17 +88,14 @@ public final class TunnelDigger {
 		BlockPos target = null;
 		boolean lavaAhead = false;
 
+		// The whole cross-section is checked for lava before anything is mined.
 		for (TunnelShape.Cell cell : shape.cells()) {
 			BlockPos pos = feet.relative(forward, 1).relative(right, cell.lateral()).above(cell.vertical());
 			BlockState state = mc.level.getBlockState(pos);
 			if (!state.getFluidState().isEmpty()) {
-				if (state.getFluidState().getType() == Fluids.LAVA) {
-					lavaAhead = true;
-					break;
-				}
-			} else if (!state.isAir()) {
+				lavaAhead |= SafetyStop.isLava(state.getFluidState());
+			} else if (!state.isAir() && target == null) {
 				target = pos;
-				break;
 			}
 		}
 
@@ -128,7 +134,7 @@ public final class TunnelDigger {
 		BlockState belowAhead = Minecraft.getInstance().level.getBlockState(feet.relative(forward, 1).below());
 		if (belowAhead.isAir()) {
 			stop(HudUtils.textTranslatable(ChatFormatting.RED, "lumentunneldigger.stop.no-floor"));
-		} else if (belowAhead.getFluidState().getType() == Fluids.LAVA) {
+		} else if (SafetyStop.isLava(belowAhead.getFluidState())) {
 			stop(HudUtils.textTranslatable(ChatFormatting.RED, "lumentunneldigger.stop.lava-floor"));
 		} else {
 			boolean aimed = RotationHelper.smoothLookYaw(player, forward.toYRot(),

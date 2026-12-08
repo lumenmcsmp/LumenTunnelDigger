@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+- Fix: flowing lava was not detected (only source blocks), so it could walk into a lava flow
+- Fix: lava anywhere in the cross-section stops the digger before it mines another block
+- Fix: it kept digging and walking after death/respawn, dimension changes and with inventory, chat or the pause menu open; it now stops
+- An unreadable config is copied to `.broken`; a non-finite turn speed falls back to the default
+
 ## 0.3.1
 - Keybinds are now unbound by default; assign them in Controls
 

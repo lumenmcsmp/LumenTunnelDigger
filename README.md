@@ -18,7 +18,8 @@ A client-side Minecraft 26.3 mod (Fabric, Java 25) that digs a tunnel straight a
 - there is lava in the tunnel ahead or in the floor ahead,
 - there is no floor ahead (fall risk),
 - one block takes longer than the stuck timeout (wrong tool, or unbreakable),
-- you leave the world.
+- you die, respawn, change dimension or leave the world,
+- any screen opens (inventory, chat, pause menu). To keep digging with the window in the background, turn off pause on lost focus (F3+P).
 
 It does not pick up the pickaxe for you, repair it, place torches or avoid mobs. Watch your durability.
 

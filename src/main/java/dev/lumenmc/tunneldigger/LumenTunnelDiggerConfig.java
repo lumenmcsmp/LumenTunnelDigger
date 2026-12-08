@@ -40,13 +40,17 @@ public final class LumenTunnelDiggerConfig {
 					return read;
 				}
 			} catch (IOException | RuntimeException e) {
-				LumenTunnelDiggerMod.LOGGER.warn("Could not read {}, using defaults", FILE, e);
+				LumenTunnelDiggerMod.LOGGER.warn("Could not read {}, using defaults (copy kept as .broken)", FILE, e);
+				ConfigMigration.keepBroken(FILE);
 			}
 		}
 		return new LumenTunnelDiggerConfig();
 	}
 
-	private void sanitize() {
+	void sanitize() {
+		if (!Float.isFinite(lookSpeedDegPerTick)) {
+			lookSpeedDegPerTick = 10.0F;
+		}
 		if (defaultShape == null) {
 			defaultShape = TunnelShape.ONE_BY_TWO;
 		}
