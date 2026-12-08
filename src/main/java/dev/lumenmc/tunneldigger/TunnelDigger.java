@@ -1,6 +1,6 @@
-package dev.leivur.autotunnel;
+package dev.lumenmc.tunneldigger;
 
-import dev.leivur.autotunnel.model.TunnelShape;
+import dev.lumenmc.tunneldigger.model.TunnelShape;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
@@ -17,7 +17,7 @@ public final class TunnelDigger {
 	private static final float AIM_TOLERANCE_DEG = 3.0F;
 
 	private boolean enabled;
-	private TunnelShape shape = AutoTunnelConfig.get().defaultShape;
+	private TunnelShape shape = LumenTunnelDiggerConfig.get().defaultShape;
 	private Direction forward = Direction.NORTH;
 	private BlockPos currentTarget;
 	private int stuckTicks;
@@ -43,7 +43,7 @@ public final class TunnelDigger {
 		currentTarget = null;
 		stuckTicks = 0;
 		enabled = true;
-		HudUtils.chatMessage(HudUtils.textTranslatable(ChatFormatting.GREEN, "autotunnel.start",
+		HudUtils.chatMessage(HudUtils.textTranslatable(ChatFormatting.GREEN, "lumentunneldigger.start",
 				shape.width(), shape.height(), forward.getName()));
 		return true;
 	}
@@ -70,7 +70,7 @@ public final class TunnelDigger {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
 		if (player == null || mc.level == null) {
-			stop(HudUtils.textTranslatable(ChatFormatting.RED, "autotunnel.stop.no-world"));
+			stop(HudUtils.textTranslatable(ChatFormatting.RED, "lumentunneldigger.stop.no-world"));
 			return;
 		}
 		Options options = mc.options;
@@ -94,7 +94,7 @@ public final class TunnelDigger {
 		}
 
 		if (lavaAhead) {
-			stop(HudUtils.textTranslatable(ChatFormatting.RED, "autotunnel.stop.lava"));
+			stop(HudUtils.textTranslatable(ChatFormatting.RED, "lumentunneldigger.stop.lava"));
 		} else if (target != null) {
 			mineTarget(player, options, target);
 		} else {
@@ -109,12 +109,12 @@ public final class TunnelDigger {
 			stuckTicks = 0;
 		}
 		boolean aimed = RotationHelper.smoothLookAt(player, Vec3.atCenterOf(target),
-				AutoTunnelConfig.get().lookSpeedDegPerTick, AIM_TOLERANCE_DEG);
+				LumenTunnelDiggerConfig.get().lookSpeedDegPerTick, AIM_TOLERANCE_DEG);
 		if (aimed) {
 			options.keyAttack.setDown(true);
 			stuckTicks++;
-			if (stuckTicks > AutoTunnelConfig.get().stuckTimeoutSeconds * 20) {
-				stop(HudUtils.textTranslatable(ChatFormatting.RED, "autotunnel.stop.stuck"));
+			if (stuckTicks > LumenTunnelDiggerConfig.get().stuckTimeoutSeconds * 20) {
+				stop(HudUtils.textTranslatable(ChatFormatting.RED, "lumentunneldigger.stop.stuck"));
 			}
 		} else {
 			options.keyAttack.setDown(false);
@@ -127,12 +127,12 @@ public final class TunnelDigger {
 		stuckTicks = 0;
 		BlockState belowAhead = Minecraft.getInstance().level.getBlockState(feet.relative(forward, 1).below());
 		if (belowAhead.isAir()) {
-			stop(HudUtils.textTranslatable(ChatFormatting.RED, "autotunnel.stop.no-floor"));
+			stop(HudUtils.textTranslatable(ChatFormatting.RED, "lumentunneldigger.stop.no-floor"));
 		} else if (belowAhead.getFluidState().getType() == Fluids.LAVA) {
-			stop(HudUtils.textTranslatable(ChatFormatting.RED, "autotunnel.stop.lava-floor"));
+			stop(HudUtils.textTranslatable(ChatFormatting.RED, "lumentunneldigger.stop.lava-floor"));
 		} else {
 			boolean aimed = RotationHelper.smoothLookYaw(player, forward.toYRot(),
-					AutoTunnelConfig.get().lookSpeedDegPerTick, AIM_TOLERANCE_DEG);
+					LumenTunnelDiggerConfig.get().lookSpeedDegPerTick, AIM_TOLERANCE_DEG);
 			options.keyUp.setDown(aimed);
 		}
 	}

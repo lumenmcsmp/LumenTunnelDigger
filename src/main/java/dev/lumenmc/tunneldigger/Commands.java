@@ -1,7 +1,7 @@
-package dev.leivur.autotunnel;
+package dev.lumenmc.tunneldigger;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import dev.leivur.autotunnel.model.TunnelShape;
+import dev.lumenmc.tunneldigger.model.TunnelShape;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
@@ -43,7 +43,7 @@ public final class Commands {
 	}
 
 	private static void stop(TunnelDigger digger) {
-		digger.stop(HudUtils.textTranslatable(ChatFormatting.GREEN, "autotunnel.stop.manual"));
+		digger.stop(HudUtils.textTranslatable(ChatFormatting.GREEN, "lumentunneldigger.stop.manual"));
 	}
 
 	private static int toggle(TunnelDigger digger) {
@@ -57,7 +57,7 @@ public final class Commands {
 
 	private static int setShape(TunnelDigger digger, TunnelShape shape) {
 		digger.setShape(shape);
-		HudUtils.chatMessage(HudUtils.textTranslatable(ChatFormatting.GREEN, "autotunnel.shape-set", shape.width(), shape.height()));
+		HudUtils.chatMessage(HudUtils.textTranslatable(ChatFormatting.GREEN, "lumentunneldigger.shape-set", shape.width(), shape.height()));
 		return 1;
 	}
 
@@ -65,6 +65,6 @@ public final class Commands {
 		TunnelShape shape = digger.getShape();
 		boolean on = digger.isEnabled();
 		return HudUtils.textTranslatable(on ? ChatFormatting.YELLOW : ChatFormatting.GRAY,
-				on ? "autotunnel.status.running" : "autotunnel.status.idle", shape.width(), shape.height());
+				on ? "lumentunneldigger.status.running" : "lumentunneldigger.status.idle", shape.width(), shape.height());
 	}
 }

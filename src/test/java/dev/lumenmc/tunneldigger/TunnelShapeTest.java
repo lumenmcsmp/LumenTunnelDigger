@@ -1,9 +1,9 @@
-package dev.leivur.autotunnel;
+package dev.lumenmc.tunneldigger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import dev.leivur.autotunnel.model.TunnelShape;
+import dev.lumenmc.tunneldigger.model.TunnelShape;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;

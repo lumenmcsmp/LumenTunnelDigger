@@ -1,4 +1,4 @@
-package dev.leivur.autotunnel;
+package dev.lumenmc.tunneldigger;
 
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;

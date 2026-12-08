@@ -1,7 +1,13 @@
 # Changelog
 
+## 0.3.0
+- Renamed from Auto Tunnel Digger to Lumen Tunnel Digger. Mod id `auto_tunnel_digger` -> `lumentunneldigger`, package `dev.lumenmc.tunneldigger`, jar `lumentunneldigger-<ver>+26.3.jar`. Breaking: old installs must remove the old jar.
+- Config `config/auto_tunnel_digger.json` is copied once to `config/lumentunneldigger.json` on first start (old file kept, unit tested).
+- Uses LumenUI 0.3.0 (`depends lumenui >=0.3.0`; was LumenUI).
+- Lang keys and key bindings renamed to the new id: key bindings reset to defaults. Commands `/autotunnel` and `/at` are unchanged.
+
 ## 0.2.0
 - Source rebuilt and published (0.1.0 existed only as a jar).
-- Settings screen now uses LeivurUI (`depends leivurui >=0.2.2`); es_ar translation added.
+- Settings screen now uses LumenUI (`depends lumenui >=0.2.2`); es_ar translation added.
 - Pure `model/TunnelShape` with unit tests; config is loaded lazily and clamped on read, same JSON file as 0.1.0.
 - Default keys: toggle `.`, settings `,` (the 0.1.0 defaults were invalid key codes).

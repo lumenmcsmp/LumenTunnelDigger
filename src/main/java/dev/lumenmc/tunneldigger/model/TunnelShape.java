@@ -1,4 +1,4 @@
-package dev.leivur.autotunnel.model;
+package dev.lumenmc.tunneldigger.model;
 
 import java.util.ArrayList;
 import java.util.List;

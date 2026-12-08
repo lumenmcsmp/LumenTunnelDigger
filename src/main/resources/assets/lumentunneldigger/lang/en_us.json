@@ -1,0 +1,19 @@
+{
+  "lumentunneldigger.start": "Lumen Tunnel Digger: digging %sx%s facing %s",
+  "lumentunneldigger.shape-set": "Lumen Tunnel Digger: shape set to %sx%s",
+  "lumentunneldigger.stop.manual": "Lumen Tunnel Digger: stopped",
+  "lumentunneldigger.stop.no-world": "Lumen Tunnel Digger: stopped (no world loaded)",
+  "lumentunneldigger.stop.lava": "Lumen Tunnel Digger: stopped - lava ahead!",
+  "lumentunneldigger.stop.lava-floor": "Lumen Tunnel Digger: stopped - lava in the floor ahead!",
+  "lumentunneldigger.stop.no-floor": "Lumen Tunnel Digger: stopped - no floor ahead (fall risk)",
+  "lumentunneldigger.stop.stuck": "Lumen Tunnel Digger: stopped - stuck on the same block too long (wrong tool, or unbreakable)",
+  "lumentunneldigger.status.idle": "Not digging. Shape: %sx%s",
+  "lumentunneldigger.status.running": "Digging %sx%s",
+  "key.lumentunneldigger.toggle": "Toggle Lumen Tunnel Digger",
+  "key.lumentunneldigger.config": "Open Lumen Tunnel Digger Config",
+  "key.category.lumentunneldigger.lumentunneldigger": "Lumen Tunnel Digger",
+  "lumentunneldigger.config.title": "Lumen Tunnel Digger",
+  "lumentunneldigger.config.shape": "Default shape",
+  "lumentunneldigger.config.look-speed": "Turn speed (degrees/tick)",
+  "lumentunneldigger.config.stuck-timeout": "Stuck timeout (seconds)"
+}

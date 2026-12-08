@@ -1,6 +1,6 @@
-# Auto Tunnel Digger
+# Lumen Tunnel Digger
 
-![Auto Tunnel Digger](docs/thumbnail.png)
+![Lumen Tunnel Digger](docs/thumbnail.png)
 
 **Report issues to:** https://github.com/lumenmcsmp/AutoTunnelDigger/issues
 
@@ -11,7 +11,7 @@ A client-side Minecraft 26.3 mod (Fabric, Java 25) that digs a tunnel straight a
 - Face the direction you want and press the toggle key (default `.`), or run `/autotunnel` (alias `/at`).
 - `/at start`, `/at stop`, `/at status`, `/at shape 1x2|2x2|3x3|5x5`.
 - Shapes: 1x2 (walkable), 2x2, 3x3, 5x5 (width x height, starting at your feet).
-- Settings (default shape, turn speed, stuck timeout) are in Mod Menu (optional), or bind **Open settings** in Controls. They are saved in `config/auto_tunnel_digger.json`.
+- Settings (default shape, turn speed, stuck timeout) are in Mod Menu (optional), or bind **Open settings** in Controls. They are saved in `config/lumentunneldigger.json`.
 
 ## It stops by itself when
 
@@ -22,7 +22,7 @@ A client-side Minecraft 26.3 mod (Fabric, Java 25) that digs a tunnel straight a
 
 It does not pick up the pickaxe for you, repair it, place torches or avoid mobs. Watch your durability.
 
-**Requires [LeivurUI](https://github.com/lumenmcsmp/LeivurUI)** (shared GUI library) next to this mod in `mods/`. To build from source, put `leivurui-<version>+26.3.jar` (built from the LeivurUI repo) in `libs/`.
+**Requires [LumenUI](https://github.com/lumenmcsmp/LeivurUI)** (shared GUI library) next to this mod in `mods/`. To build from source, put `lumenui-<version>+26.3.jar` (built from the LumenUI repo) in `libs/`.
 
 ## Build
 
@@ -30,4 +30,6 @@ It does not pick up the pickaxe for you, repair it, place torches or avoid mobs.
 
 ## History
 
-0.1.0 was built privately and never published. 0.2.0 is the same logic, rebuilt from source and moved to LeivurUI for its settings screen.
+0.1.0 was built privately and never published. 0.2.0 is the same logic, rebuilt from source and moved to LumenUI for its settings screen.
+
+0.3.0: renamed from Auto Tunnel Digger. The mod id is now `lumentunneldigger`; your old `config/auto_tunnel_digger.json` is copied once to `config/lumentunneldigger.json` (the old file is left alone). Commands and keys are unchanged, but key bindings and saved LumenUI button positions reset.

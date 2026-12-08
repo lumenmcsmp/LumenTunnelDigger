@@ -1,0 +1,19 @@
+{
+  "lumentunneldigger.start": "Lumen Tunnel Digger: cavando %sx%s hacia %s",
+  "lumentunneldigger.shape-set": "Lumen Tunnel Digger: forma %sx%s",
+  "lumentunneldigger.stop.manual": "Lumen Tunnel Digger: detenido",
+  "lumentunneldigger.stop.no-world": "Lumen Tunnel Digger: detenido (no hay mundo cargado)",
+  "lumentunneldigger.stop.lava": "Lumen Tunnel Digger: detenido, ¡lava adelante!",
+  "lumentunneldigger.stop.lava-floor": "Lumen Tunnel Digger: detenido, ¡lava en el piso de adelante!",
+  "lumentunneldigger.stop.no-floor": "Lumen Tunnel Digger: detenido, no hay piso adelante (riesgo de caída)",
+  "lumentunneldigger.stop.stuck": "Lumen Tunnel Digger: detenido, trabado en el mismo bloque demasiado tiempo (herramienta incorrecta o bloque irrompible)",
+  "lumentunneldigger.status.idle": "No está cavando. Forma: %sx%s",
+  "lumentunneldigger.status.running": "Cavando %sx%s",
+  "key.lumentunneldigger.toggle": "Activar o detener Lumen Tunnel Digger",
+  "key.lumentunneldigger.config": "Abrir ajustes de Lumen Tunnel Digger",
+  "key.category.lumentunneldigger.lumentunneldigger": "Lumen Tunnel Digger",
+  "lumentunneldigger.config.title": "Lumen Tunnel Digger",
+  "lumentunneldigger.config.shape": "Forma por defecto",
+  "lumentunneldigger.config.look-speed": "Velocidad de giro (grados por tick)",
+  "lumentunneldigger.config.stuck-timeout": "Tiempo para darlo por trabado (segundos)"
+}
