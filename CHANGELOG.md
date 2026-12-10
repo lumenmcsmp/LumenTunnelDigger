@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Every command now starts with `/lumen` (see the README); the old short names and aliases were removed.
+
 ## 0.3.2
 - Fix: flowing lava was not detected (only source blocks), so it could walk into a lava flow
 - Fix: lava anywhere in the cross-section stops the digger before it mines another block

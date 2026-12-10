@@ -8,14 +8,13 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
-/** /autotunnel (alias /at): toggle, start, stop, shape 1x2|2x2|3x3|5x5, status. */
+/** /lumenautotunnel: toggle, start, stop, shape 1x2|2x2|3x3|5x5, status. */
 public final class Commands {
 	private Commands() {
 	}
 
 	public static void registerCommands(TunnelDigger digger) {
-		register("autotunnel", digger);
-		register("at", digger);
+		register("lumenautotunnel", digger);
 	}
 
 	private static void register(String base, TunnelDigger digger) {

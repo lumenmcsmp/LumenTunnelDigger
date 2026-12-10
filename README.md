@@ -8,7 +8,7 @@ A client-side Minecraft 26.3 mod (Fabric, Java 25) that digs a tunnel straight a
 
 ## Use
 
-- Face the direction you want and press the toggle key (assign it in Controls; keybinds are unbound by default), or run `/autotunnel` (alias `/at`).
+- Face the direction you want and press the toggle key (assign it in Controls; keybinds are unbound by default), or run `/lumenautotunnel` (alias `/at`).
 - `/at start`, `/at stop`, `/at status`, `/at shape 1x2|2x2|3x3|5x5`.
 - Shapes: 1x2 (walkable), 2x2, 3x3, 5x5 (width x height, starting at your feet).
 - Settings (default shape, turn speed, stuck timeout) are in Mod Menu (optional), or bind **Open settings** in Controls. They are saved in `config/lumentunneldigger.json`.
