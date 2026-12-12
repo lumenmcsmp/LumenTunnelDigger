@@ -8,13 +8,13 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
-/** /lumenautotunnel: toggle, start, stop, shape 1x2|2x2|3x3|5x5, status. */
+/** /lumenui tunnel: toggle, start, stop, shape 1x2|2x2|3x3|5x5, status. */
 public final class Commands {
 	private Commands() {
 	}
 
 	public static void registerCommands(TunnelDigger digger) {
-		register("lumenautotunnel", digger);
+		register("tunnel", digger);
 	}
 
 	private static void register(String base, TunnelDigger digger) {
@@ -23,7 +23,7 @@ public final class Commands {
 			for (TunnelShape s : TunnelShape.values()) {
 				shape.then(ClientCommands.literal(s.label()).executes(ctx -> setShape(digger, s)));
 			}
-			dispatcher.register(ClientCommands.literal(base)
+			dispatcher.register(ClientCommands.literal("lumenui").then(ClientCommands.literal("tunnel")
 					.executes(ctx -> toggle(digger))
 					.then(ClientCommands.literal("start").executes(ctx -> {
 						digger.start();
@@ -37,7 +37,7 @@ public final class Commands {
 					.then(ClientCommands.literal("status").executes(ctx -> {
 						ctx.getSource().sendFeedback(statusMessage(digger));
 						return 1;
-					})));
+					}))));
 		});
 	}
 

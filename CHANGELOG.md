@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0
+- Commands: the mod's commands now live under `/lumenui` (see the table in LumenMC `docs/COMANDOS.md`). The old `/lumen*` roots are gone, with no aliases.
+
 ## 0.4.0
 - Every command now starts with `/lumen` (see the README); the old short names and aliases were removed.
 
